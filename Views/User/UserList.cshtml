@@ -1,0 +1,369 @@
+﻿@using HMS.Helpers
+@model DataTable
+@using System.Data
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;600&display=swap" rel="stylesheet">
+
+<!-- FontAwesome & Bootstrap -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" />
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+    .custom-btn {
+        padding: 12px 22px;
+        border-radius: 12px;
+        font-weight: 600;
+        font-family: 'Outfit', sans-serif;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        border: none;
+        text-decoration: none;
+        color: #fff;
+        transition: all 0.3s ease;
+        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.1);
+        position: relative;
+        overflow: hidden;
+        z-index: 1;
+    }
+
+        .custom-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            z-index: 0;
+            transition: opacity 0.3s;
+            opacity: 0;
+        }
+
+        .custom-btn:hover::before {
+            opacity: 1;
+        }
+
+        .custom-btn i {
+            font-size: 16px;
+            z-index: 2;
+        }
+
+        .custom-btn span {
+            z-index: 2;
+        }
+
+       
+        .custom-btn.add {
+            background: linear-gradient(135deg, #00c853, #64dd17);
+        }
+
+            .custom-btn.add:hover {
+                transform: translateY(-3px);
+            }
+
+     .custom-btn.excel {
+            background: linear-gradient(135deg, #388e3c, #2e7d32);
+        }
+
+            .custom-btn.excel:hover {
+                transform: translateY(-3px);
+            }
+
+
+        .custom-btn.csv {
+            background: linear-gradient(135deg, #2196f3, #1e88e5);
+        }
+
+            .custom-btn.csv:hover {
+                transform: translateY(-3px);
+            }
+
+
+        .custom-btn.delete {
+            background: linear-gradient(135deg, #ff1744, #d50000);
+        }
+
+            .custom-btn.delete:hover {
+                transform: translateY(-3px);
+            }
+
+    
+
+    body {
+        background: linear-gradient(to right, #dbeafe, #e0e7ff);
+        font-family: 'Outfit', sans-serif;
+        padding: 40px;
+    }
+
+    .glass-card {
+        background: linear-gradient(to right, rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0.15));
+        border: 2px solid;
+        border-image: linear-gradient(to right, #93c5fd, #a5b4fc) 1;
+        backdrop-filter: blur(12px);
+        padding: 30px;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+        max-width: 1500px;
+        margin: auto;
+    }
+
+    .header-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+    }
+
+        .header-row h2 {
+            font-weight: 700;
+            font-size: 28px;
+            color: #333;
+        }
+
+    .btn-circle {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        color: white;
+        font-size: 14px;
+        margin: 0 5px;
+    }
+
+    .btn-edit {
+        background: linear-gradient(to right, #6dd5ed, #2193b0);
+    }
+
+    .btn-delete {
+        background: linear-gradient(to right, #ee0979, #ff6a00);
+    }
+
+        .btn-edit:hover, .btn-delete:hover {
+            transform: scale(1.1);
+            opacity: 0.9;
+        }
+
+
+    table {
+        width: 100%;
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+    thead {
+        background: #2c3e50;
+        color: white;
+    }
+
+    th, td {
+        text-align: center;
+        padding: 14px;
+        font-size: 15px;
+    }
+
+    tbody tr {
+        background: rgba(255, 255, 255, 0.9);
+        transition: all 0.2s ease-in-out;
+    }
+
+        tbody tr:hover {
+            background-color: #f0f8ff;
+        }
+
+   
+    .btn-circle {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        color: white;
+        font-size: 14px;
+        margin: 0 5px;
+    }
+
+    .btn-edit {
+        background: linear-gradient(to right, #6dd5ed, #2193b0);
+    }
+
+    .btn-delete {
+        background: linear-gradient(to right, #ee0979, #ff6a00);
+    }
+
+        .btn-edit:hover, .btn-delete:hover {
+            transform: scale(1.1);
+            opacity: 0.9;
+        }
+</style>
+@{
+    var message = TempData["Message"] as string;
+    var error = TempData["Error"] as string;
+}
+
+@if (!string.IsNullOrEmpty(message))
+{
+    <div class="alert alert-success">
+        @message
+    </div>
+}
+@if (!string.IsNullOrEmpty(error))
+{
+    <div class="alert alert-danger">
+        @error
+    </div>
+}
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["SuccessMessage"]
+    </div>
+}
+
+
+
+<nav aria-label="breadcrumb" style="margin-bottom: 20px;">
+    <ol class="breadcrumb text-end" style="background-color: transparent; padding: 10px 0; font-size: 25px; justify-content: flex-end;">
+        <li class="breadcrumb-item">
+            <a asp-controller="Dashboard" asp-action="Index" style="color: #007bff; text-decoration: none;">Hospital Management</a>
+        </li>
+        <li class="breadcrumb-item">
+            <a asp-controller="User" asp-action="Index" style="color: #007bff; text-decoration: none;">User</a>
+        </li>
+        <li class="breadcrumb-item active text-dark" aria-current="page">
+            User List
+        </li>
+    </ol>
+</nav>
+
+
+<div class="glass-card">
+
+    <div class="header-row d-flex justify-content-between align-items-center mb-4">
+        <h2 class="mb-0" style="color:#007bff; font-size:50px">
+            <i class="fas fa-users me-2"></i> User
+        </h2>
+        <div class="d-flex flex-wrap gap-2">
+            <a class="custom-btn add" asp-controller="User" asp-action="UserAddEdit">
+                <i class="fas fa-user-plus me-1"></i> Add User
+            </a>
+            <a class="custom-btn excel" asp-controller="User" asp-action="ExportToExcel">
+                <i class="fas fa-file-excel me-1"></i> Export to Excel
+            </a>
+            <a class="custom-btn csv" asp-controller="User" asp-action="ExportToCSV">
+                <i class="fas fa-file-csv me-1"></i> Export to CSV
+            </a>
+            @* <a asp-action="ExportToPDF" asp-controller="User" asp-action="ExportToPdf"> *@
+            @* <i class="btn btn-primary"></i>Export to PDF</a> *@
+
+            <button type="button" class="custom-btn delete" id="btnDeleteSelected">
+                <i class="fas fa-trash me-1"></i> Delete Selected
+            </button>
+        </div>
+    </div>
+
+
+
+
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th><input type="checkbox" id="selectAll" /></th>
+                <th>User Name</th>
+                <th>Password</th>
+                <th>Email</th>
+                <th>Mobile No</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (DataRow dr in Model.Rows)
+            {
+                <tr>
+                    <td>
+                        <input type="checkbox" class="selectItem" value="@UrlEncryptor.Encrypt(dr["UserID"].ToString())" />
+                    </td>
+                    <td>@dr["UserName"]</td>
+                    <td>@dr["Password"]</td>
+                    <td>@dr["Email"]</td>
+                    <td>@dr["MobileNo"]</td>
+
+                    <td>
+                        @* <!-- Edit Button (circle) --> *@
+                        @* <a asp-controller="User" *@
+                        @*    asp-action="UserUpdate" *@
+                        @*    asp-route-UserID="@HMS.Helpers.UrlEncryptor.Encrypt(dr["UserID"].ToString())" *@
+                        @*    class="btn-circle btn-edit" *@
+                        @*    title="Edit"> *@
+                        @*     <i class="fas fa-pen"></i> *@
+                        @* </a> *@
+                        <a asp-controller="User"
+                           asp-action="UserAddEdit"
+                           asp-route-UserID="@HMS.Helpers.UrlEncryptor.Encrypt(dr["UserID"].ToString())"
+                           class="btn-circle btn-edit"
+                           title="Edit">
+                            <i class="fas fa-pen"></i>
+                        </a>
+
+
+
+                        <!-- Delete Button (circle) -->
+                        <a asp-controller="User"
+                           asp-action="UserDelete"
+                           asp-route-UserID="@HMS.Helpers.UrlEncryptor.Encrypt(dr["UserID"].ToString())"
+                           class="btn-circle btn-delete"
+                           title="Delete"
+                           onclick="return confirm('Are you sure you want to delete this user?');">
+                            <i class="fas fa-trash"></i>
+                        </a>
+                    </td>
+
+                </tr>
+            }
+        </tbody>
+
+        <script>
+            // Select all checkboxes
+            document.getElementById("selectAll").addEventListener("change", function() {
+                let checked = this.checked;
+                document.querySelectorAll(".selectItem").forEach(cb => cb.checked = checked);
+            });
+
+            // Delete selected
+            document.getElementById("btnDeleteSelected").addEventListener("click", function () {
+                let selected = Array.from(document.querySelectorAll(".selectItem:checked"))
+                                    .map(cb => cb.value);
+
+                if (selected.length === 0) {
+                    alert("Please select at least one record to delete.");
+                    return;
+                }
+
+                if (!confirm("Are you sure you want to delete selected records?")) {
+                    return;
+                }
+
+                fetch('/User/DeleteSelected', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(selected)
+                })
+                .then(res => res.json())
+                .then(data => {
+                    alert(data.deletedCount + " record(s) deleted successfully.");
+                    location.reload();
+                })
+                .catch(err => {
+                    alert("Error deleting records.");
+                    console.error(err);
+                });
+            });
+        </script>
+
+
+    </table>
+</div>

@@ -1,0 +1,151 @@
+﻿
+
+@inject IHttpContextAccessor HttpContextAccessor
+@model DashboardClass
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="container my-5">
+    <!-- Greeting Card -->
+    <div class="card shadow-lg mb-4 border-0 rounded-4" style="background: linear-gradient(135deg, #6fa3ef, #1b4d89); color: white; min-height: 150px;">
+        <div class="card-body d-flex align-items-center">
+            <div class="flex-grow-1">
+                <h1>
+                    👋Welcome, <strong>
+                        <span>@HttpContextAccessor.HttpContext.Session.GetString("UserName")</span>
+                    </strong>
+                </h1>
+
+                <h2><b><p class="mb-0 fs-5">Stay Healthy And Stay Happy</p></b></h2>
+            </div>
+            <img src="https://www.shutterstock.com/image-photo/medical-concept-indian-beautiful-female-600nw-1635029716.jpg"
+                 alt="Doctor"
+                 style="height:230px; width:230px; border-radius:50%; object-fit:cover;">
+        </div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="row text-center g-4 mb-5">
+        <!-- Patients -->
+        <div class="col-lg-3 col-md-6 col-sm-12">
+            <div class="card shadow-lg border-0 text-white rounded-4 p-4"
+                 style="background: linear-gradient(135deg, #1cc88a, #17a673); cursor: pointer;"
+                 onclick="window.location.href='@Url.Action("Index", "Patient")';">
+                <div style="font-size: 50px;">👥</div>
+                <h5 class="mt-2">Total Patients</h5>
+                <h2 class="fw-bold">@Model?.PatientCount</h2>
+            </div>
+        </div>
+
+        <!-- Doctors -->
+        <div class="col-lg-3 col-md-6 col-sm-12">
+            <div class="card shadow-lg border-0 text-white rounded-4 p-4"
+                 style="background: linear-gradient(135deg, #4e73df, #224abe); cursor: pointer;"
+                 onclick="window.location.href='@Url.Action("Index", "Doctor")';">
+                <div style="font-size: 50px;">🩺</div>
+                <h5 class="mt-2">Doctors</h5>
+                <h2 class="fw-bold">@Model?.DoctorCount</h2>
+            </div>
+        </div>
+
+        <!-- Appointments -->
+        <div class="col-lg-3 col-md-6 col-sm-12">
+            <div class="card shadow-lg border-0 text-white rounded-4 p-4"
+                 style="background: linear-gradient(135deg, #e74a3b, #be2617); cursor: pointer;"
+                 onclick="window.location.href='@Url.Action("Index", "Appointment")';">
+                <div style="font-size: 50px;">📅</div>
+                <h5 class="mt-2">Appointments</h5>
+                <h2 class="fw-bold">@Model?.AppointmentCount</h2>
+            </div>
+        </div>
+
+        <!-- Departments -->
+        <div class="col-lg-3 col-md-6 col-sm-12">
+            <div class="card shadow-lg border-0 text-white rounded-4 p-4"
+                 style="background: linear-gradient(135deg, #6f42c1, #4a148c); cursor: pointer;"
+                 onclick="window.location.href='@Url.Action("Index", "Department")';">
+                <div style="font-size: 50px;">🏥</div>
+                <h5 class="mt-2">Departments</h5>
+                <h2 class="fw-bold">@Model?.DepartmentCount</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-6 col-md-12 mb-4">
+            <div class="card shadow-lg border-0 rounded-4 p-4">
+                <h5 class="card-title mb-4 fw-bold">Appointments per Month</h5>
+                <canvas id="appointmentsChart" style="height: 350px;"></canvas>
+            </div>
+        </div>
+
+        <div class="col-lg-6 col-md-12 mb-4">
+            <div class="card shadow-lg border-0 rounded-4 p-4 text-center">
+                <h5 class="card-title mb-4 fw-bold">Appointments Status Distribution</h5>
+                <canvas id="statusChart" style="height: 350px;"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        var ctxMonth = document.getElementById('appointmentsChart').getContext('2d');
+        var labelsMonth = @Html.Raw(ViewBag.ChartLabels);
+        var dataMonth = @Html.Raw(ViewBag.ChartData);
+
+        var gradient = ctxMonth.createLinearGradient(0, 0, 0, 400);
+        gradient.addColorStop(0, 'rgba(78, 115, 223, 0.4)');
+        gradient.addColorStop(1, 'rgba(78, 115, 223, 0.05)');
+
+        new Chart(ctxMonth, {
+            type: 'line',
+            data: {
+                labels: labelsMonth,
+                datasets: [{
+                    label: 'Appointments per Month',
+                    data: dataMonth,
+                    fill: true,
+                    backgroundColor: gradient,
+                    borderColor: '#4e73df',
+                    borderWidth: 4,
+                    tension: 0.3,
+                    pointBackgroundColor: '#fff',
+                    pointBorderColor: '#4e73df',
+                    pointRadius: 5,
+                    pointHoverRadius: 7,
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: '#4e73df',
+                    pointStyle: 'circle'
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { display: true, position: 'top' } },
+                scales: { y: { beginAtZero: true } }
+            }
+        });
+
+        var ctxStatus = document.getElementById('statusChart').getContext('2d');
+        var statusLabels = @Html.Raw(ViewBag.ChartStatusLabels);
+        var statusData = @Html.Raw(ViewBag.ChartStatusData);
+
+        new Chart(ctxStatus, {
+            type: 'pie',
+            data: {
+                labels: statusLabels,
+                datasets: [{
+                    data: statusData,
+                    backgroundColor: ['#1cc88a', '#36b9cc', '#f6c23e', '#e74a3b'],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true, 
+                plugins: {
+                    legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 12 } } }
+                }
+            }
+        });
+    </script>

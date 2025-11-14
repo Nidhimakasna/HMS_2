@@ -1,0 +1,92 @@
+﻿@model HMS.Models.DoctorDashboardViewModel
+@{
+    ViewData["Title"] = "Doctor Dashboard";
+}
+
+<div class="container my-5">
+
+    <!-- Summary Cards -->
+    <div class="row g-4 mb-4">
+        <div class="col-md-3">
+            <div class="card shadow border-0 text-center text-white rounded-4" style="background: linear-gradient(135deg, #36b9cc, #258fa6);">
+                <div class="card-body">
+                    <div style="font-size: 40px;">🩺</div>
+                    <h6>Total Doctors</h6>
+                    <h3 class="fw-bold">@Model.TotalDoctors</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow border-0 text-center text-white rounded-4" style="background: linear-gradient(135deg, #4e73df, #224abe);">
+                <div class="card-body">
+                    <div style="font-size: 40px;">✅</div>
+                    <h6>Active</h6>
+                    <h3 class="fw-bold">@Model.ActiveDoctors</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow border-0 text-center text-white rounded-4" style="background: linear-gradient(135deg, #e74a3b, #be2617);">
+                <div class="card-body">
+                    <div style="font-size: 40px;">🚫</div>
+                    <h6>Inactive</h6>
+                    <h3 class="fw-bold">@Model.InactiveDoctors</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow border-0 text-center text-white rounded-4" style="background: linear-gradient(135deg, #f6c23e, #dda20a);">
+                <div class="card-body">
+                    <div style="font-size: 40px;">📅</div>
+                    <h6>New This Month</h6>
+                    <h3 class="fw-bold">@Model.NewThisMonth</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Doctors Table -->
+    <div class="card shadow border-0 rounded-4">
+        <div class="card-body">
+            <h5 class="mb-3">Recent Doctors</h5>
+            <table class="table table-hover">
+                <thead class="table-light">
+                    <tr>
+                        <th>Name</th>
+                        <th>Specialization</th>
+                        <th>Qualification</th>
+                        <th>Phone</th>
+                        <th>Email</th>
+                        <th>Registration Date</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var d in Model.RecentDoctors)
+                    {
+                        <tr>
+                            <td>
+                                <a asp-controller="Doctor" asp-action="DoctorUpdate" asp-route-DoctorID="@d.DoctorID">
+                                    @d.Name
+                                </a>
+                            </td>
+                            <td>@d.Specialization</td>
+                            <td>@d.Qualification</td>
+                            <td>@d.Phone</td>
+                            <td>@d.Email</td>
+                            <td>@(d.RegistrationDate == DateTime.MinValue ? "" : d.RegistrationDate.ToString("dd-MMM-yyyy"))</td>
+                            <td>
+                                <a asp-controller="Doctor" asp-action="DoctorDelete" asp-route-DoctorID="@d.DoctorID" class="btn btn-sm btn-outline-danger" onclick="return confirm('Are you sure?');">Delete</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+            <a asp-controller="Doctor" asp-action="DoctorList" class="btn btn-primary mt-2">View All Doctors</a>
+        </div>
+    </div>
+
+</div>

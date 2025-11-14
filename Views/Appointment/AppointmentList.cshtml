@@ -1,0 +1,343 @@
+﻿@model System.Data.DataTable
+@using System.Data
+
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" />
+
+<style>
+    .custom-btn {
+        padding: 12px 22px;
+        border-radius: 12px;
+        font-weight: 600;
+        font-family: 'Outfit', sans-serif;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        border: none;
+        text-decoration: none;
+        color: #fff;
+        transition: all 0.3s ease;
+        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.1);
+        position: relative;
+        overflow: hidden;
+        z-index: 1;
+    }
+
+        .custom-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            z-index: 0;
+            transition: opacity 0.3s;
+            opacity: 0;
+        }
+
+        .custom-btn:hover::before {
+            opacity: 1;
+        }
+
+        .custom-btn i {
+            font-size: 16px;
+            z-index: 2;
+        }
+
+        .custom-btn span {
+            z-index: 2;
+        }
+
+        .custom-btn.add {
+            background: linear-gradient(135deg, #00c853, #64dd17);
+        }
+
+            .custom-btn.add:hover {
+                transform: translateY(-3px);
+            }
+
+        .custom-btn.excel {
+            background: linear-gradient(135deg, #388e3c, #2e7d32);
+        }
+
+            .custom-btn.excel:hover {
+                transform: translateY(-3px);
+            }
+
+        .custom-btn.csv {
+            background: linear-gradient(135deg, #2196f3, #1e88e5);
+        }
+
+            .custom-btn.csv:hover {
+                transform: translateY(-3px);
+            }
+
+
+
+        .custom-btn.delete {
+            background: linear-gradient(135deg, #ff1744, #d50000);
+        }
+
+            .custom-btn.delete:hover {
+                transform: translateY(-3px);
+            }
+    body {
+        background: linear-gradient(to right, #dbeafe, #e0e7ff);
+        font-family: 'Outfit', sans-serif;
+        padding: 40px;
+    }
+    .glass-card {
+        background: linear-gradient(to right, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.15));
+        border: 2px solid;
+        border-image: linear-gradient(to right, #93c5fd, #a5b4fc) 1;
+        backdrop-filter: blur(12px);
+        padding: 30px;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+        border-radius: 15px;
+        max-width: 1400px;
+        margin: auto;
+    }
+    .header-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+    }
+    .header-row h2 {
+        font-weight: 700;
+        font-size: 32px;
+        color: #0072ff;
+    }
+    .custom-btn {
+        padding: 10px 18px;
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 14px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        border: none;
+        text-decoration: none;
+        color: #fff;
+        transition: all 0.3s ease;
+        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.1);
+    }
+    .custom-btn i { font-size: 16px; }
+    .custom-btn.add { background: linear-gradient(135deg, #00c853, #64dd17); }
+    .custom-btn.add:hover { transform: translateY(-3px); }
+    table {
+        width: 100%;
+        border-radius: 12px;
+        overflow: hidden;
+    }
+    thead {
+        background: linear-gradient(to right, #4a00e0, #8e2de2);
+        color: white;
+    }
+    th, td {
+        text-align: center;
+        padding: 12px;
+        font-size: 15px;
+    }
+    tbody tr { background: rgba(255, 255, 255, 0.95); }
+    tbody tr:hover { background-color: #f1f9ff; }
+    .action-btns a {
+        border-radius: 50%;
+        color: #fff;
+        width: 36px;
+        height: 36px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 6px;
+        transition: 0.3s ease;
+    }
+
+
+    .btn-edit { background: linear-gradient(to right, #6dd5ed, #2193b0); }
+    .btn-delete { background: linear-gradient(to right, #ee0979, #ff6a00); }
+    .btn-edit:hover, .btn-delete:hover { transform: scale(1.1); opacity: 0.9; }
+</style>
+
+
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+
+
+
+
+<nav aria-label="breadcrumb" style="margin-bottom: 20px;">
+    <ol class="breadcrumb text-end" style="background-color: transparent; padding: 10px 0; font-size: 25px; justify-content: flex-end;">
+        <li class="breadcrumb-item">
+            <a asp-controller="Dashboard" asp-action="Index" style="color: #007bff; text-decoration: none;">Hospital Management</a>
+        </li>
+        <li class="breadcrumb-item">
+            <a asp-controller="Appointment" asp-action="Index" style="color: #007bff; text-decoration: none;">Appointment</a>
+        </li>
+        @* <li class="breadcrumb-item active text-dark" aria-current="page">Appointment List</li> *@
+        <li class="breadcrumb-item">
+            <a asp-controller="Appointment" asp-action="AppointmentList" style="color: #007bff; text-decoration: none;">Appointment List</a>
+        </li>
+    </ol>
+</nav>
+
+<div class="card shadow-sm border-0 rounded-3 mb-3" style="max-width: 95%; margin: auto;">
+    <div class="card-body p-3">
+        <form method="get" asp-action="AppointmentList" class="row g-2 align-items-end">
+
+            <!-- Doctor -->
+            <div class="col-md-4">
+                <label class="form-label text-muted fw-semibold small">Doctor</label>
+                <input type="text" name="Name" value="@ViewBag.DoctorName"
+                       placeholder="Enter Doctor Name"
+                       class="form-control form-control-sm rounded-pill" />
+            </div>
+
+            <!-- Patient -->
+            <div class="col-md-4">
+                <label class="form-label text-muted fw-semibold small">Patient</label>
+                <input type="text" name="PatientName" value="@ViewBag.PatientName"
+                       placeholder="Enter Patient Name"
+                       class="form-control form-control-sm rounded-pill" />
+            </div>
+
+            <!-- Appointment Date -->
+            <div class="col-md-4">
+                <label class="form-label text-muted fw-semibold small">Appointment Date</label>
+                <input type="date" name="AppointmentDate" value="@ViewBag.AppointmentDate"
+                       class="form-control form-control-sm rounded-pill" />
+            </div>
+
+            <!-- Buttons -->
+            <div class="col-12 d-flex justify-content-end gap-2 mt-1">
+                <button type="submit" class="btn btn-primary btn-sm rounded-pill px-3">
+                    <i class="fa fa-search me-1"></i> Search
+                </button>
+                <a href="@Url.Action("AppointmentList")" class="btn btn-secondary btn-sm rounded-pill px-3">
+                    <i class="fa fa-undo me-1"></i> Clear
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+<!-- Razor View -->
+<div class="glass-card">
+
+    <div class="header-row d-flex justify-content-between align-items-center mb-4">
+        <h2 class="mb-0" style="color:#007bff; font-size:50px">
+            <i class="fas fa-procedures me-2"></i>Appointment
+        </h2>
+        <div class="d-flex flex-wrap gap-2">
+            <a class="custom-btn add" asp-controller="Appointment" asp-action="AppointmentAddEdit">
+                <i class="fas fa-user-plus me-1"></i> Add Appointment
+            </a>
+            <a class="custom-btn excel" asp-controller="Appointment" asp-action="ExportToExcel">
+                <i class="fas fa-file-excel me-1"></i> Export to Excel
+            </a>
+            <a class="custom-btn csv" asp-controller="Appointment" asp-action="ExportToCSV">
+                <i class="fas fa-file-csv me-1"></i> Export to CSV
+            </a>
+
+            <button type="button" class="custom-btn delete" id="btnDeleteSelected">
+                <i class="fas fa-trash me-1"></i> Delete Selected
+            </button>
+        </div>
+    </div>
+
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th><input type="checkbox" id="selectAll" /></th>
+                <th>Doctor</th>
+                <th>Patient</th>
+                <th>User</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Description</th>
+                <th>Remarks</th>
+                <th>Amount</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null && Model.Rows.Count > 0)
+            {
+                foreach (DataRow row in Model.Rows)
+                {
+                    <tr>
+                        <td>
+                            <input type="checkbox" class="selectItem" value="@row["AppointmentID"]" />
+                        </td>
+                        <td>@row["Name"]</td>
+                        <td>@row["PatientName"]</td>
+                        <td>@row["UserName"]</td>
+                        <td>@Convert.ToDateTime(row["AppointmentDate"]).ToString("dd-MM-yyyy HH:mm")</td>
+                        <td>@row["AppointmentStatus"]</td>
+                        <td>@row["Description"]</td>
+                        <td>@row["SpecialRemarks"]</td>
+                        <td>@row["TotalConsultedAmount"]</td>
+                        <td class="action-btns">
+                            <a asp-action="AppointmentAddEdit" asp-route-AppointmentID="@row["AppointmentID"]" class="btn-edit" title="Edit">
+                                <i class="fas fa-pen"></i>
+                            </a>
+                            <a asp-action="AppointmentDelete" asp-route-AppointmentID="@row["AppointmentID"]" class="btn-delete" title="Delete"
+                               onclick="return confirm('Are you sure to delete this?');">
+                                <i class="fas fa-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="10" class="text-center">No Appointments found</td>
+                </tr>
+            }
+        </tbody>
+        <script>
+                    document.getElementById("selectAll").addEventListener("change", function() {
+            let checkboxes = document.querySelectorAll(".selectItem");
+            checkboxes.forEach(cb => cb.checked = this.checked);
+
+
+                if (selected.length === 0) {
+                    alert("Please select at least one record to delete.");
+                    return;
+                }
+
+                if (!confirm("Are you sure you want to delete selected records?")) {
+                    return;
+                }
+
+                fetch('/Appointment/DeleteSelected', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(selected)
+                })
+
+                .then(res => res.json())
+                .then(data => {
+                    location.reload();
+                })
+                .catch(err => {
+                    alert("Error deleting records.");
+                    console.error(err);
+                });
+            });
+        </script>
+
+    </table>
+</div>

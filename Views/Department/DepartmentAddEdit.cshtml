@@ -1,0 +1,129 @@
+﻿@model HMS.Models.DepartmentClass
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Department Registration</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #8EC5FC, #E0C3FC);
+            padding: 50px;
+            margin: 0;
+        }
+
+        .form-container {
+            background-color: rgba(255, 255, 255, 0.3);
+            padding: 40px;
+            border-radius: 15px;
+            max-width: 600px;
+            margin: auto;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+
+        .form-container h2 {
+            text-align: center;
+            color: #1a237e;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-weight: bold;
+            margin-bottom: 5px;
+            display: block;
+            color: #333;
+        }
+
+        input[type="text"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        .button-group {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 14px;
+            background-color: #dc3545;
+            color: #fff;
+            transition: background 0.3s;
+        }
+
+            .btn:hover {
+                background-color: #dc3545;
+            }
+
+
+        .btn-primary {
+            background-color: #007bff; /* 🔵 Blue color */
+            color: #fff;
+        }
+
+            .btn-primary:hover {
+                background-color: #dc3545;
+            }
+
+
+
+
+
+
+    </style>
+</head>
+<body>
+
+    <div class="form-container">
+        <h2>Department Registration</h2>
+
+        <form id="DepartmentForm" method="post" asp-controller="Department" asp-action="DepartmentAddEdit">
+            <input type="hidden" name="DepartmentID" value="@Model.DepartmentID" />
+            <input type="hidden" name="UserID" value="1" />
+
+            <div class="form-group">
+                <label for="DepartmentName">Select Department</label>
+                <select name="DepartmentName" id="DepartmentName" required>
+                    <option value="">-- Select Department --</option>
+                    <option value="Cardiology" selected="@(Model.DepartmentName == "Cardiology" ? "selected" : null)">Cardiology</option>
+                    <option value="Neurology" selected="@(Model.DepartmentName == "Neurology" ? "selected" : null)">Neurology</option>
+                    <option value="Orthopedics" selected="@(Model.DepartmentName == "Orthopedics" ? "selected" : null)">Orthopedics</option>
+                    <option value="Pediatrics" selected="@(Model.DepartmentName == "Pediatrics" ? "selected" : null)">Pediatrics</option>
+                    <option value="Oncology" selected="@(Model.DepartmentName == "Oncology" ? "selected" : null)">Oncology</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="Description">Description</label>
+                <textarea id="Description" name="Description" rows="3">@Model.Description</textarea>
+            </div>
+            @* <div class="form-group"> *@
+            @*     <label asp-for="Description"></label> *@
+            @*     <textarea asp-for="Description" class="form-control"></textarea> *@
+            @*     <span asp-validation-for="Description" class="text-danger"></span> *@
+            @* </div> *@
+
+            <div class="button-group">
+                <button type="submit" class="btn btn-primary">Register</button>
+                <button type="button" class="btn" onclick="document.getElementById('DepartmentForm').reset();">Cancel</button>
+            </div>
+        </form>
+    </div>
+
+   
+</body>
+</html>

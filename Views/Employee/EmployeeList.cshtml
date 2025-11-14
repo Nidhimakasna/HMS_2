@@ -1,0 +1,82 @@
+﻿@model DataTable
+@using System.Data
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+    }
+
+    .page-wrapper {
+        padding: 20px;
+        background-color: #f8f9fa;
+    }
+
+    h2 {
+        margin-bottom: 20px;
+    }
+
+    .table th,
+    .table td {
+        vertical-align: middle !important;
+    }
+
+    .btn i {
+        pointer-events: none;
+    }
+</style>
+
+<div class="page-wrapper">
+    <h2>Employee List</h2>
+
+    <table class="table table-bordered table-hover table-striped">
+        <thead class="thead-dark">
+            <tr>
+                <th>EmployeeId</th>
+                <th>FirstName</th>
+                <th>LastName</th>
+                <th>Email</th>
+                <th>PhoneNumber</th>
+                <th>Department</th>
+                <th>JobTitle</th>
+                <th>HireDate</th>
+                <th>Salary</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (DataRow dr in Model.Rows)
+            {
+                <tr>
+                    <td>@dr["EmployeeId"]</td>
+                    <td>@dr["FirstName"]</td>
+                    <td>@dr["LastName"]</td>
+                    <td>@dr["Email"]</td>
+                    <td>@dr["PhoneNumber"]</td>
+                    <td>@dr["Department"]</td>
+                    <td>@dr["JobTitle"]</td>
+                    
+                    <td>@Convert.ToDateTime(dr["HireDate"]).ToString("yyyy-MM-dd")</td>
+                    <td>@dr["Salary"]</td>
+
+                    <td>
+                        <div class="d-flex gap-2">
+                            <a asp-controller="Employee"
+                               asp-action="EmployeeUpdate"
+                               asp-route-EmployeeId="@dr["EmployeeId"]"
+                               class="btn btn-primary btn-sm" title="Edit">
+                                <i class="fa fa-edit"></i>
+                            </a>
+                            <a asp-controller="Employee"
+                               asp-action="EmployeeDelete"
+                               asp-route-EmployeeId="@dr["EmployeeId"]"
+                               class="btn btn-danger btn-sm" title="Delete">
+                                <i class="fa fa-trash"></i>
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

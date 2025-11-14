@@ -1,0 +1,273 @@
+﻿@model DataTable
+@using System.Data
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;600&display=swap" rel="stylesheet">
+
+<!-- FontAwesome & Bootstrap -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" />
+
+<style>
+    .custom-btn {
+        padding: 12px 22px;
+        border-radius: 12px;
+        font-weight: 600;
+        font-family: 'Outfit', sans-serif;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        border: none;
+        text-decoration: none;
+        color: #fff;
+        transition: all 0.3s ease;
+        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.1);
+        position: relative;
+        overflow: hidden;
+        z-index: 1;
+    }
+
+    .custom-btn::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(255, 255, 255, 0.1);
+        z-index: 0;
+        transition: opacity 0.3s;
+        opacity: 0;
+    }
+
+    .custom-btn:hover::before {
+        opacity: 1;
+    }
+
+    .custom-btn i {
+        font-size: 16px;
+        z-index: 2;
+    }
+
+    .custom-btn span {
+        z-index: 2;
+    }
+
+    .custom-btn.add {
+        background: linear-gradient(135deg, #00c853, #64dd17);
+    }
+
+        .custom-btn.add:hover {
+            transform: translateY(-3px);
+        }
+
+    .custom-btn.excel {
+        background: linear-gradient(135deg, #388e3c, #2e7d32);
+    }
+
+        .custom-btn.excel:hover {
+            transform: translateY(-3px);
+        }
+
+    .custom-btn.csv {
+        background: linear-gradient(135deg, #2196f3, #1e88e5);
+    }
+
+        .custom-btn.csv:hover {
+            transform: translateY(-3px);
+        }
+
+    body {
+        background: linear-gradient(to right, #dbeafe, #e0e7ff);
+        font-family: 'Outfit', sans-serif;
+        padding: 40px;
+    }
+
+
+    .glass-card {
+        background: linear-gradient(to right, rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0.15));
+        border: 2px solid;
+        border-image: linear-gradient(to right, #93c5fd, #a5b4fc) 1;
+        backdrop-filter: blur(12px);
+        padding: 30px;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+        max-width: 1500px;
+        margin: auto;
+    }
+
+    .header-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+    }
+
+        .header-row h2 {
+            font-weight: 700;
+            font-size: 30px;
+            color: #2c3e50;
+        }
+
+    .btn-fab {
+        background: linear-gradient(45deg, #00c6ff, #0072ff);
+        color: white;
+        border: none;
+        border-radius: 50px;
+        padding: 12px 24px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 15px rgba(0, 114, 255, 0.3);
+        text-decoration: none;
+    }
+
+        .btn-fab i {
+            margin-right: 8px;
+        }
+
+        .btn-fab:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(0, 114, 255, 0.4);
+        }
+
+    .table-custom {
+        width: 100%;
+        border-radius: 15px;
+        overflow: hidden;
+    }
+
+    thead {
+        background: #2c3e50;
+        color: #ffffff;
+    }
+
+    th, td {
+        text-align: center;
+        padding: 14px;
+        font-size: 15px;
+    }
+
+    tbody tr {
+        background: rgba(255, 255, 255, 0.85);
+        transition: background-color 0.2s ease;
+    }
+
+        tbody tr:hover {
+            background-color: #f0f8ff;
+        }
+
+    .btn-circle {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 14px;
+        color: white;
+        margin: 0 5px;
+    }
+
+    .btn-edit {
+        background: linear-gradient(to right, #6dd5ed, #2193b0);
+    }
+
+    .btn-delete {
+        background: linear-gradient(to right, #ee0979, #ff6a00);
+    }
+
+        .btn-edit:hover, .btn-delete:hover {
+            transform: scale(1.1);
+            opacity: 0.9;
+        }
+</style>
+
+
+@{
+    var message = TempData["Message"] as string;
+    var error = TempData["Error"] as string;
+}
+
+@if (!string.IsNullOrEmpty(message))
+{
+    <div class="alert alert-success">
+        @message
+    </div>
+}
+@if (!string.IsNullOrEmpty(error))
+{
+    <div class="alert alert-danger">
+        @error
+    </div>
+}
+<nav aria-label="breadcrumb" style="margin-bottom: 20px;">
+    <ol class="breadcrumb text-end" style="background-color: transparent; padding: 10px 0; font-size: 25px; justify-content: flex-end;">
+        <li class="breadcrumb-item">
+            <a asp-controller="Dashboard" asp-action="Index" style="color: #007bff; text-decoration: none;">Hospital Management</a>
+        </li>
+        <li class="breadcrumb-item">
+            <a asp-controller="Doctor" asp-action="Index" style="color: #007bff; text-decoration: none;">Doctor</a>
+        </li>
+        <li class="breadcrumb-item active text-dark" aria-current="page">
+            Doctor List
+        </li>
+    </ol>
+</nav>
+<div class="glass-card">
+    <div class="header-row">
+        <h2 class="mb-0" style="color:#007bff; font-size:50px"><i class="fas fa-user-md me-2"></i>Doctor </h2>
+        <div class="d-flex flex-wrap gap-2">
+            <a class="custom-btn add" asp-controller="Doctor" asp-action="DoctorAddEdit">
+                <i class="fas fa-user-plus me-1"></i> Add User
+            </a>
+            <a class="custom-btn excel" asp-controller="Doctor" asp-action="ExportToExcel">
+                <i class="fas fa-file-excel me-1"></i> Export to Excel
+            </a>
+            <a class="custom-btn csv" asp-controller="Doctor" asp-action="ExportToCSV">
+                <i class="fas fa-file-csv me-1"></i> Export to CSV
+            </a>
+        </div>
+    </div>
+
+    <table class="table table-bordered table-hover table-custom">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Phone</th>
+                <th>Email</th>
+                <th>Qualification</th>
+                <th>Specialization</th>
+                <th>Username</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (DataRow dr in Model.Rows)
+            {
+                <tr>
+                    <td>@dr["Name"]</td>
+                    <td>@dr["Phone"]</td>
+                    <td>@dr["Email"]</td>
+                    <td>@dr["Qualification"]</td>
+                    <td>@dr["Specialization"]</td>
+                    <td>@dr["UserName"]</td>
+                    <td>
+                        <a asp-controller="Doctor"
+                           asp-action="DoctorUpdate"
+                           asp-route-DoctorID="@dr["DoctorID"]"
+                           class="btn-circle btn-edit" title="Edit">
+                            <i class="fas fa-pen"></i>
+                        </a>
+                        <a asp-controller="Doctor"
+                           asp-action="DoctorDelete"
+                           asp-route-DoctorID="@dr["DoctorID"]"
+                           class="btn-circle btn-delete"
+                           title="Delete"
+                           onclick="return confirm('Are you sure you want to delete this user?');">
+                            <i class="fas fa-trash"></i>
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

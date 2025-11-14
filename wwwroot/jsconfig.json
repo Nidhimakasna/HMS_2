@@ -1,0 +1,10 @@
+{
+    "compilerOptions": {
+        "checkJs": false
+    },
+    "exclude": [
+        "wwwroot/assets/vendor/**",
+        "node_modules",
+        "**/*.min.js"
+    ]
+}

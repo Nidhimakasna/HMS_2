@@ -1,0 +1,161 @@
+﻿
+@* @model HMS.Models.EmployeeClass *@
+
+@* @using (Html.BeginForm("EmployeeAddEdit", "Employee", FormMethod.Post, new { @class = "container mt-4" })) *@
+@* { *@
+@*     @Html.HiddenFor(m => m.EmployeeId) *@
+
+@*     <div class="card shadow p-4"> *@
+@*         <h4 class="mb-4 text-primary">Employee Details</h4> *@
+
+@*         <div class="row"> *@
+@*             <div class="col-md-6 mb-3"> *@
+@*                 @Html.LabelFor(m => m.FirstName, new { @class = "form-label fw-bold" }) *@
+@*                 @Html.TextBoxFor(m => m.FirstName, new { @class = "form-control" }) *@
+@*             </div> *@
+
+@*             <div class="col-md-6 mb-3"> *@
+@*                 @Html.LabelFor(m => m.LastName, new { @class = "form-label fw-bold" }) *@
+@*                 @Html.TextBoxFor(m => m.LastName, new { @class = "form-control" }) *@
+@*             </div> *@
+
+@*             <div class="col-md-6 mb-3"> *@
+@*                 @Html.LabelFor(m => m.Email, new { @class = "form-label fw-bold" }) *@
+@*                 @Html.TextBoxFor(m => m.Email, new { @class = "form-control", type = "email" }) *@
+@*             </div> *@
+
+@*             <div class="col-md-6 mb-3"> *@
+@*                 @Html.LabelFor(m => m.PhoneNumber, new { @class = "form-label fw-bold" }) *@
+@*                 @Html.TextBoxFor(m => m.PhoneNumber, new { @class = "form-control" }) *@
+@*             </div> *@
+
+@*             <div class="col-md-6 mb-3"> *@
+@*                 @Html.LabelFor(m => m.DateOfBirth, new { @class = "form-label fw-bold" }) *@
+@*                 @Html.TextBoxFor(m => m.DateOfBirth, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" }) *@
+@*             </div> *@
+
+@*             <div class="col-md-6 mb-3"> *@
+@*                 @Html.LabelFor(m => m.HireDate, new { @class = "form-label fw-bold" }) *@
+@*                 @Html.TextBoxFor(m => m.HireDate, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" }) *@
+@*             </div> *@
+
+@*             <div class="col-md-12 mb-3"> *@
+@*                 @Html.LabelFor(m => m.Gender, new { @class = "form-label fw-bold" }) *@
+@*                 <div> *@
+@*                     <div class="form-check form-check-inline"> *@
+@*                         @Html.RadioButtonFor(m => m.Gender, "Male", new { id = "GenderMale", @class = "form-check-input" }) *@
+@*                         <label for="GenderMale" class="form-check-label">Male</label> *@
+@*                     </div> *@
+@*                     <div class="form-check form-check-inline"> *@
+@*                         @Html.RadioButtonFor(m => m.Gender, "Female", new { id = "GenderFemale", @class = "form-check-input" }) *@
+@*                         <label for="GenderFemale" class="form-check-label">Female</label> *@
+@*                     </div> *@
+@*                     <div class="form-check form-check-inline"> *@
+@*                         @Html.RadioButtonFor(m => m.Gender, "Other", new { id = "GenderOther", @class = "form-check-input" }) *@
+@*                         <label for="GenderOther" class="form-check-label">Other</label> *@
+@*                     </div> *@
+@*                 </div> *@
+@*             </div> *@
+
+@*             <div class="col-md-6 mb-3"> *@
+@*                 @Html.LabelFor(m => m.JobTitle, new { @class = "form-label fw-bold" }) *@
+@*                 @Html.TextBoxFor(m => m.JobTitle, new { @class = "form-control" }) *@
+@*             </div> *@
+
+@*             <div class="col-md-6 mb-3"> *@
+@*                 @Html.LabelFor(m => m.Department, new { @class = "form-label fw-bold" }) *@
+@*                 @Html.TextBoxFor(m => m.Department, new { @class = "form-control" }) *@
+@*             </div> *@
+
+@*             <div class="col-md-6 mb-4"> *@
+@*                 @Html.LabelFor(m => m.Salary, new { @class = "form-label fw-bold" }) *@
+@*                 @Html.TextBoxFor(m => m.Salary, new { @class = "form-control", type = "number", step = "0.01" }) *@
+@*             </div> *@
+@*         </div> *@
+
+@*         <div class="text-end"> *@
+@*             <input type="submit" value="Save Employee" class="btn btn-primary px-4" /> *@
+@*         </div> *@
+@*     </div> *@
+@* } *@
+
+
+@model HMS.Models.EmployeeClass
+
+@using (Html.BeginForm("EmployeeAddEdit", "Employee", FormMethod.Post, new { @class = "container mt-4" }))
+{
+    @Html.Hidden("EmployeeId", Model.EmployeeId)
+
+    <div class="card shadow p-4">
+        <h4 class="mb-4 text-primary">Employee Details</h4>
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                @Html.Label("FirstName", "First Name", new { @class = "form-label fw-bold" })
+                @Html.TextBox("FirstName", Model.FirstName, new { @class = "form-control" })
+            </div>
+
+            <div class="col-md-6 mb-3">
+                @Html.Label("LastName", "Last Name", new { @class = "form-label fw-bold" })
+                @Html.TextBox("LastName", Model.LastName, new { @class = "form-control" })
+            </div>
+
+            <div class="col-md-6 mb-3">
+                @Html.Label("Email", "Email", new { @class = "form-label fw-bold" })
+                @Html.TextBox("Email", Model.Email, new { @class = "form-control", type = "email" })
+            </div>
+
+            <div class="col-md-6 mb-3">
+                @Html.Label("PhoneNumber", "Phone Number", new { @class = "form-label fw-bold" })
+                @Html.TextBox("PhoneNumber", Model.PhoneNumber, new { @class = "form-control" })
+            </div>
+
+            <div class="col-md-6 mb-3">
+                @Html.Label("DateOfBirth", "Date of Birth", new { @class = "form-label fw-bold" })
+                @Html.TextBox("DateOfBirth", String.Format("{0:yyyy-MM-dd}", Model.DateOfBirth), new { @class = "form-control", type = "date" })
+            </div>
+
+            <div class="col-md-6 mb-3">
+                @Html.Label("HireDate", "Hire Date", new { @class = "form-label fw-bold" })
+                @Html.TextBox("HireDate", String.Format("{0:yyyy-MM-dd}", Model.HireDate), new { @class = "form-control", type = "date" })
+            </div>
+
+            <div class="col-md-12 mb-3">
+                @Html.Label("Gender", "Gender", new { @class = "form-label fw-bold" })
+                <div>
+                    <div class="form-check form-check-inline">
+                        @Html.RadioButton("Gender", "Male", Model.Gender == "Male", new { id = "GenderMale", @class = "form-check-input" })
+                        <label for="GenderMale" class="form-check-label">Male</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        @Html.RadioButton("Gender", "Female", Model.Gender == "Female", new { id = "GenderFemale", @class = "form-check-input" })
+                        <label for="GenderFemale" class="form-check-label">Female</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        @Html.RadioButton("Gender", "Other", Model.Gender == "Other", new { id = "GenderOther", @class = "form-check-input" })
+                        <label for="GenderOther" class="form-check-label">Other</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+                @Html.Label("JobTitle", "Job Title", new { @class = "form-label fw-bold" })
+                @Html.TextBox("JobTitle", Model.JobTitle, new { @class = "form-control" })
+            </div>
+
+            <div class="col-md-6 mb-3">
+                @Html.Label("Department", "Department", new { @class = "form-label fw-bold" })
+                @Html.TextBox("Department", Model.Department, new { @class = "form-control" })
+            </div>
+
+            <div class="col-md-6 mb-4">
+                @Html.Label("Salary", "Salary", new { @class = "form-label fw-bold" })
+                @Html.TextBox("Salary", Model.Salary, new { @class = "form-control", type = "number", })
+            </div>
+        </div>
+
+        <div class="text-end">
+            <input type="submit" value="Save Employee" class="btn btn-primary px-4" />
+        </div>
+    </div>
+}

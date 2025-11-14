@@ -1,0 +1,229 @@
+﻿
+@model HMS.Models.PatientClass
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Patient Registration</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #8EC5FC, #E0C3FC);
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            max-width: 830px;
+            width: 100%;
+        }
+
+        h2 {
+            text-align: center;
+            color: #1a1a8b;
+            margin-bottom: 25px;
+            font-size: 22px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            color: #333;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: none;
+            border-radius: 6px;
+            background: #f5f8fd;
+            font-size: 14px;
+        }
+
+            input:focus, select:focus {
+                outline: none;
+                background: #fff;
+            }
+
+        .gender-options {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+            .gender-options label {
+                font-weight: normal;
+            }
+
+        .btn-group {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 14px;
+            background-color: #dc3545;
+            color: #fff;
+            transition: background 0.3s;
+        }
+
+            .btn:hover {
+                background-color: #c82333;
+            }
+
+        .btn-primary {
+            background-color: #007bff;
+        }
+
+            .btn-primary:hover {
+                background-color: #0056b3;
+            }
+
+        .text-danger {
+            color: red;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+    @{
+        Layout = "~/Views/Shared/_layout.cshtml";
+    }
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+    }
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+    }
+    <div class="container">
+        <div class="card">
+            <h2>Patient Registration</h2>
+
+            <form id="patientForm" method="post" asp-controller="Patient" asp-action="PatientAddEdit">
+                @Html.HiddenFor(m => m.PatientID)
+
+                <label asp-for="PatientName"></label>
+                <input asp-for="PatientName" placeholder="Enter Patient Name" />
+                <span asp-validation-for="PatientName" class="text-danger"></span>
+
+                <label asp-for="DateOfBirth"></label>
+                <input asp-for="DateOfBirth" type="date" />
+                <span asp-validation-for="DateOfBirth" class="text-danger"></span>
+
+                <label>Gender:</label>
+                <div class="gender-options">
+                    <label><input type="radio" name="Gender" value="Male" @(Model.Gender == "Male" ? "checked" : "") /> Male</label>
+                    <label><input type="radio" name="Gender" value="Female" @(Model.Gender == "Female" ? "checked" : "") /> Female</label>
+                    <label><input type="radio" name="Gender" value="Other" @(Model.Gender == "Other" ? "checked" : "") /> Other</label>
+                </div>
+                <span asp-validation-for="Gender" class="text-danger"></span>
+
+                <label asp-for="Email"></label>
+                <input asp-for="Email" placeholder="Enter Email" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+
+                <label asp-for="Phone"></label>
+                <input asp-for="Phone" placeholder="Enter Phone No." maxlength="10" />
+                <span asp-validation-for="Phone" class="text-danger"></span>
+
+                <label asp-for="City"></label>
+                <select asp-for="City">
+                    <option value="">-- Select City --</option>
+                    <option value="Ahmedabad">Ahmedabad</option>
+                    <option value="Surat">Surat</option>
+                    <option value="Rajkot">Rajkot</option>
+                    <option value="Vadodara">Vadodara</option>
+                    <option value="Other">Other</option>
+                </select>
+                <span asp-validation-for="City" class="text-danger"></span>
+
+                <label asp-for="State"></label>
+                <select asp-for="State">
+                    <option value="">-- Select State --</option>
+                    <option value="Gujarat">Gujarat</option>
+                    <option value="Maharashtra">Maharashtra</option>
+                    <option value="Rajasthan">Rajasthan</option>
+                    <option value="Delhi">Delhi</option>
+                    <option value="Karnataka">Karnataka</option>
+                </select>
+                <span asp-validation-for="State" class="text-danger"></span>
+
+                <label asp-for="Address"></label>
+                <input asp-for="Address" placeholder="Enter Address" />
+                <span asp-validation-for="Address" class="text-danger"></span>
+
+                <div class="btn-group">
+                    <button type="submit" class="btn btn-primary">Register</button>
+                    <button type="button" class="btn" onclick="document.getElementById('patientForm').reset();">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    @section Scripts {
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/jquery-validation@1.19.3/dist/jquery.validate.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/jquery-validation-unobtrusive@3.2.12/dist/jquery.validate.unobtrusive.min.js"></script>
+        <partial name="_ValidationScriptsPartial" />
+
+        <script>
+            $(function () {
+                var $form = $("#patientForm");
+
+                // hide initially
+                $(".field-validation-error").hide();
+
+                // show on blur
+                $form.find("input, select, textarea").on("blur", function () {
+                    if (!$(this).valid()) {
+                        $(this).siblings(".field-validation-error").show();
+                    } else {
+                        $(this).siblings(".field-validation-error").hide();
+                    }
+                });
+
+                // show all on submit
+                $form.on("submit", function () {
+                    var isValid = $form.valid();
+                    if (!isValid) {
+                        $(".field-validation-error").show();
+                    }
+                    return isValid;
+                });
+            });
+        </script>
+    }
+</body>
+</html>

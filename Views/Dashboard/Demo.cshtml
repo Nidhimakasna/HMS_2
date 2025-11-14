@@ -1,0 +1,21 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+    var userName = Context.Session.GetString("UserName");
+    var email = Context.Session.GetString("EmailAddress");
+}
+
+<div class="container mt-5">
+    <h2>Welcome to HMS Dashboard 🎉</h2>
+
+    @if (!string.IsNullOrEmpty(userName))
+    {
+        <p><strong>User:</strong> @userName</p>
+        <p><strong>Email:</strong> @email</p>
+    }
+    else
+    {
+        <p>You are not logged in.</p>
+    }
+
+    <a href="/Login/Logout" class="btn btn-danger">Logout</a>
+</div>

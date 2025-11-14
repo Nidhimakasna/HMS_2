@@ -1,0 +1,84 @@
+﻿@model HMS.Models.DepartmentDashboardViewModel
+@{
+    ViewData["Title"] = "Department Dashboard";
+}
+
+<div class="container my-5">
+
+    <div class="row g-4 mb-4">
+        <div class="col-md-3">
+            <div class="card shadow border-0 text-center text-white rounded-4" style="background: linear-gradient(135deg, #20c997, #17a2b8);">
+                <div class="card-body">
+                    <div style="font-size: 40px;">🏢</div>
+                    <h6>Total Departments</h6>
+                    <h3 class="fw-bold">@Model.TotalDepartments</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow border-0 text-center text-white rounded-4" style="background: linear-gradient(135deg, #4e73df, #224abe);">
+                <div class="card-body">
+                    <div style="font-size: 40px;">✅</div>
+                    <h6>Active</h6>
+                    <h3 class="fw-bold">@Model.ActiveDepartments</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow border-0 text-center text-white rounded-4" style="background: linear-gradient(135deg, #e74a3b, #be2617);">
+                <div class="card-body">
+                    <div style="font-size: 40px;">🚫</div>
+                    <h6>Inactive</h6>
+                    <h3 class="fw-bold">@Model.InactiveDepartments</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow border-0 text-center text-white rounded-4" style="background: linear-gradient(135deg, #f6c23e, #dda20a);">
+                <div class="card-body">
+                    <div style="font-size: 40px;">🆕</div>
+                    <h6>New This Month</h6>
+                    <h3 class="fw-bold">@Model.NewThisMonth</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow border-0 rounded-4">
+        <div class="card-body">
+            <h5 class="mb-3">Recent Departments</h5>
+            <table class="table table-hover">
+                <thead class="table-light">
+                    <tr>
+                        <th>Name</th>
+                        <th>Description</th>
+                        <th>Created</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var d in Model.RecentDepartments)
+                    {
+                        <tr>
+                            <td>
+                                <a asp-controller="Department" asp-action="DepartmentUpdate" asp-route-DepartmentID="@d.DepartmentID">
+                                    @d.DepartmentName
+                                </a>
+                            </td>
+                            <td>@d.Description</td>
+                            <td>@(d.CreatedDate == DateTime.MinValue ? "" : d.CreatedDate.ToString("dd-MMM-yyyy"))</td>
+                            <td>
+                                <a asp-controller="Department" asp-action="DepartmentDelete" asp-route-DepartmentID="@d.DepartmentID" class="btn btn-sm btn-outline-danger" onclick="return confirm('Are you sure?');">Delete</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+            <a asp-controller="Department" asp-action="DepartmentList" class="btn btn-primary mt-2">View All Departments</a>
+        </div>
+    </div>
+
+</div>

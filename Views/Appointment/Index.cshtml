@@ -1,0 +1,89 @@
+﻿
+@model HMS.Models.AppointmentDashboardViewModel
+@{
+    ViewData["Title"] = "Appointment Dashboard";
+}
+
+<div class="container my-5">
+
+    <!-- Summary Cards -->
+    <div class="row g-4 mb-4">
+        <div class="col-md-3">
+            <div class="card shadow border-0 text-center text-white rounded-4" style="background: linear-gradient(135deg, #1cc88a, #17a673);">
+                <div class="card-body">
+                    <div style="font-size: 40px;">📋</div>
+                    <h6>Total Appointments</h6>
+                    <h3 class="fw-bold">@Model.TotalAppointments</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow border-0 text-center text-white rounded-4" style="background: linear-gradient(135deg, #4e73df, #224abe);">
+                <div class="card-body">
+                    <div style="font-size: 40px;">⏳</div>
+                    <h6>Upcoming</h6>
+                    <h3 class="fw-bold">@Model.Upcoming</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow border-0 text-center text-white rounded-4" style="background: linear-gradient(135deg, #e74a3b, #be2617);">
+                <div class="card-body">
+                    <div style="font-size: 40px;">✅</div>
+                    <h6>Completed</h6>
+                    <h3 class="fw-bold">@Model.Completed</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow border-0 text-center text-white rounded-4" style="background: linear-gradient(135deg, #f6c23e, #dda20a);">
+                <div class="card-body">
+                    <div style="font-size: 40px;">❌</div>
+                    <h6>Cancelled</h6>
+                    <h3 class="fw-bold">@Model.Cancelled</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Appointments Table -->
+    <div class="card shadow border-0 rounded-4">
+        <div class="card-body">
+            <h5 class="mb-3">Recent Appointments</h5>
+            <table class="table table-hover">
+                <thead class="table-light">
+                    <tr>
+                        <th>Doctor</th>
+                        <th>Patient</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var a in Model.RecentAppointments)
+                    {
+                        <tr>
+                            <td>@a.Name</td>
+                            <td>@a.PatientName</td>
+                            <td>@(a.AppointmentDate == DateTime.MinValue ? "" : a.AppointmentDate.ToString("dd-MMM-yyyy HH:mm"))</td>
+                            <td>@a.Status</td>
+                            <td>
+                                <form asp-controller="Appointment" asp-action="AppointmentDelete" asp-route-AppointmentID="@a.AppointmentID" method="post"
+                                      onsubmit="return confirm('Are you sure you want to delete this appointment?');">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                                </form>
+                            </td>
+
+                        </tr>
+                    }
+                </tbody>
+            </table>
+            <a asp-controller="Appointment" asp-action="AppointmentList" class="btn btn-primary mt-2">View All Appointments</a>
+        </div>
+    </div>
+
+</div>
